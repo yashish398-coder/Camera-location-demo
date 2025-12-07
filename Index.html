@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Camera + Location Test</title>
+</head>
+<body>
+  <a href="#" onclick="requestAccess()">ये लिंक क्लिक करें</a>
+  <br><br>
+  <video id="video" autoplay playsinline style="width: 100%; max-width: 400px;"></video>
+  <p id="location"></p>
+
+  <script>
+    async function requestAccess() {
+      // Location
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(pos => {
+          document.getElementById('location').innerText =
+            'Lat: ' + pos.coords.latitude + ', Lng: ' + pos.coords.longitude;
+        }, err => {
+          document.getElementById('location').innerText = 'Location error';
+        });
+      }
+
+      // Front camera
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user' },
+          audio: false
+        });
+        document.getElementById('video').srcObject = stream;
+      } catch (e) {
+        console.log(e);
+      }
+    }
+  </script>
+</body>
+</html>
